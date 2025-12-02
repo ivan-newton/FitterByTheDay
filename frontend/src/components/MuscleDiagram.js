@@ -116,10 +116,10 @@ const MuscleDiagram = ({ onSelect, selected }) => {
           className="cursor-pointer transition-all duration-300"
         />
 
-        {/* Back (behind torso, shown with dashed) */}
+        {/* Back (position adjusted to not overlap chest) */}
         <motion.rect
           data-testid="body-part-back"
-          x="120"
+          x="220"
           y="110"
           width="60"
           height="100"
