@@ -1,34 +1,119 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
+.welcome-screen {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+    background: #050505;
+    position: relative;
+    overflow: hidden;
 }
 
-.App-link {
-    color: #61dafb;
+.welcome-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=');
+    opacity: 0.3;
+    pointer-events: none;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.primary-btn {
+    background: #ccff00;
+    color: #000000;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 3rem;
+    border: none;
+    cursor: pointer;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.primary-btn:hover {
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.8);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: #ccff00;
+    border: 2px solid #ccff00;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.875rem 2.5rem;
+    cursor: pointer;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background: rgba(204, 255, 0, 0.1);
+}
+
+.exercise-card {
+    background: rgba(10, 10, 10, 0.5);
+    border: 1px solid #27272a;
+    transition: all 0.3s ease;
+}
+
+.exercise-card:hover {
+    border-color: #ccff00;
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.3);
+}
+
+.muscle-diagram path {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.muscle-diagram path:hover {
+    fill: rgba(204, 255, 0, 0.3);
+}
+
+.muscle-diagram path.selected {
+    fill: #ccff00;
+    filter: drop-shadow(0 0 10px rgba(204, 255, 0, 0.8));
+}
+
+.intensity-card {
+    background: rgba(10, 10, 10, 0.8);
+    border: 2px solid #27272a;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.intensity-card:hover {
+    border-color: #ccff00;
+    transform: translateY(-5px);
+}
+
+.intensity-card.selected {
+    border-color: #ccff00;
+    background: rgba(204, 255, 0, 0.05);
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.3);
+}
+
+.rating-emoji {
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    filter: grayscale(1);
+    opacity: 0.4;
+}
+
+.rating-emoji:hover,
+.rating-emoji.selected {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.2);
 }
