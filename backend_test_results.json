@@ -1,46 +1,106 @@
 {
   "summary": {
-    "total_tests": 6,
-    "passed_tests": 4,
-    "success_rate": 66.66666666666666,
-    "timestamp": "2025-12-02T18:31:14.847906"
+    "total_tests": 16,
+    "passed_tests": 16,
+    "success_rate": 100.0,
+    "timestamp": "2025-12-02T18:32:11.861608"
   },
   "detailed_results": [
     {
       "test": "User Registration",
       "success": true,
-      "details": "Status: 200, Response: {\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWE2ZDlhZC03NmM0LTQzNTktYWYyNS1kYzJkYWI5YWM2M2QiLCJleHAiOjE3NjUzMDUwNzN9.QMyJR6BVBt8F1eobWBDThXy4lk_LpAS7Fb_yo0GVZcc\",\n  \"token_ty...",
-      "timestamp": "2025-12-02T18:31:13.200458"
+      "details": "Status: 200, Response: {\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZTRkYzg1OS1mNDI4LTQ5YzktYWE2NS0xNDk1ZmI4N2UwNzMiLCJleHAiOjE3NjUzMDUxMjl9.d6lZGnTNKP83U53xU4qTwaNQyS_AI2ATED6zUf8lKWM\",\n  \"token_ty...",
+      "timestamp": "2025-12-02T18:32:09.759668"
     },
     {
       "test": "User Login",
       "success": true,
-      "details": "Status: 200, Response: {\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWE2ZDlhZC03NmM0LTQzNTktYWYyNS1kYzJkYWI5YWM2M2QiLCJleHAiOjE3NjUzMDUwNzN9.QMyJR6BVBt8F1eobWBDThXy4lk_LpAS7Fb_yo0GVZcc\",\n  \"token_ty...",
-      "timestamp": "2025-12-02T18:31:13.461452"
+      "details": "Status: 200, Response: {\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZTRkYzg1OS1mNDI4LTQ5YzktYWE2NS0xNDk1ZmI4N2UwNzMiLCJleHAiOjE3NjUzMDUxMzB9.EnMx31Q0MU9JQ-Vv5YjL3Nu7Wh3yS60x9zB-x6ff7vY\",\n  \"token_ty...",
+      "timestamp": "2025-12-02T18:32:10.023509"
     },
     {
       "test": "Get Current User",
       "success": true,
-      "details": "Status: 200, Response: {\n  \"id\": \"baa6d9ad-76c4-4359-af25-dc2dab9ac63d\",\n  \"email\": \"test183112@fitness.com\",\n  \"username\": \"testuser183112\",\n  \"created_at\": \"2025-12-02T18:31:12.872115Z\"\n}...",
-      "timestamp": "2025-12-02T18:31:13.501891"
+      "details": "Status: 200, Response: {\n  \"id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n  \"email\": \"test183209@fitness.com\",\n  \"username\": \"testuser183209\",\n  \"created_at\": \"2025-12-02T18:32:09.510651Z\"\n}...",
+      "timestamp": "2025-12-02T18:32:10.064999"
     },
     {
       "test": "Get Body Parts",
       "success": true,
       "details": "Status: 200, Response: {\n  \"bodyParts\": [\n    \"chest\",\n    \"back\",\n    \"shoulders\",\n    \"upper arms\",\n    \"lower arms\",\n    \"upper legs\",\n    \"lower legs\",\n    \"waist\",\n    \"cardio\"\n  ]\n}...",
-      "timestamp": "2025-12-02T18:31:13.539096"
+      "timestamp": "2025-12-02T18:32:10.104411"
     },
     {
       "test": "Get Exercises by Body Part",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Error: {'detail': \"Error fetching exercises: 1 validation error for Exercise\\ngifUrl\\n  Field required [type=missing, input_value={'bodyPart': 'chest', 'eq... 'category': 'strength'}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\"}",
-      "timestamp": "2025-12-02T18:31:14.543215"
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"exercises\": [\n    {\n      \"id\": \"0009\",\n      \"name\": \"assisted chest dip (kneeling)\",\n      \"bodyPart\": \"chest\",\n      \"target\": \"pectorals\",\n      \"equipment\": \"leverage machine\",\n      \"gifUrl...",
+      "timestamp": "2025-12-02T18:32:10.691195"
     },
     {
       "test": "Generate Workout",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Error: {'detail': \"Error fetching exercises: 1 validation error for Exercise\\ngifUrl\\n  Field required [type=missing, input_value={'bodyPart': 'chest', 'eq... 'category': 'strength'}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\"}",
-      "timestamp": "2025-12-02T18:31:14.846966"
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"3e7f1a67-663a-4640-bac1-64af0b8ce783\",\n  \"user_id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n  \"body_part\": \"chest\",\n  \"intensity\": \"medium\",\n  \"duration\": 45,\n  \"exercises\": [\n    {\n      \"...",
+      "timestamp": "2025-12-02T18:32:11.060631"
+    },
+    {
+      "test": "Swap Exercise",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"exercise\": {\n    \"id\": \"0050\",\n    \"name\": \"barbell incline shoulder raise\",\n    \"bodyPart\": \"chest\",\n    \"target\": \"serratus anterior\",\n    \"equipment\": \"barbell\",\n    \"gifUrl\": \"https://via.pla...",
+      "timestamp": "2025-12-02T18:32:11.373665"
+    },
+    {
+      "test": "Save Workout History",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"e461b053-3a60-461c-9873-a15e1bb31764\",\n  \"user_id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n  \"workout_plan\": {\n    \"id\": \"3e7f1a67-663a-4640-bac1-64af0b8ce783\",\n    \"user_id\": \"de4dc859-f4...",
+      "timestamp": "2025-12-02T18:32:11.439442"
+    },
+    {
+      "test": "Get Workout History",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"e461b053-3a60-461c-9873-a15e1bb31764\",\n    \"user_id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n    \"workout_plan\": {\n      \"id\": \"3e7f1a67-663a-4640-bac1-64af0b8ce783\",\n      \"user_id\"...",
+      "timestamp": "2025-12-02T18:32:11.480561"
+    },
+    {
+      "test": "Update Workout Rating",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"success\": true,\n  \"message\": \"Rating updated\"\n}...",
+      "timestamp": "2025-12-02T18:32:11.520145"
+    },
+    {
+      "test": "Add Favorite Exercise",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"c1adf2cd-7196-4641-a6c3-a6749f7cc78c\",\n  \"user_id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n  \"exercise\": {\n    \"id\": \"0151\",\n    \"name\": \"cable bench press\",\n    \"bodyPart\": \"chest\",\n    \"...",
+      "timestamp": "2025-12-02T18:32:11.621803"
+    },
+    {
+      "test": "Get Favorite Exercises",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"c1adf2cd-7196-4641-a6c3-a6749f7cc78c\",\n    \"user_id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n    \"exercise\": {\n      \"id\": \"0151\",\n      \"name\": \"cable bench press\",\n      \"bodyPart\"...",
+      "timestamp": "2025-12-02T18:32:11.663350"
+    },
+    {
+      "test": "Add Favorite Plan",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"bbef611a-86db-4394-8f63-4bf843a97391\",\n  \"user_id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n  \"workout_plan\": {\n    \"id\": \"3e7f1a67-663a-4640-bac1-64af0b8ce783\",\n    \"user_id\": \"de4dc859-f4...",
+      "timestamp": "2025-12-02T18:32:11.745204"
+    },
+    {
+      "test": "Get Favorite Plans",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"bbef611a-86db-4394-8f63-4bf843a97391\",\n    \"user_id\": \"de4dc859-f428-49c9-aa65-1495fb87e073\",\n    \"workout_plan\": {\n      \"id\": \"3e7f1a67-663a-4640-bac1-64af0b8ce783\",\n      \"user_id\"...",
+      "timestamp": "2025-12-02T18:32:11.781131"
+    },
+    {
+      "test": "Remove Favorite Exercise",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"success\": true,\n  \"message\": \"Removed from favorites\"\n}...",
+      "timestamp": "2025-12-02T18:32:11.819060"
+    },
+    {
+      "test": "Remove Favorite Plan",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"success\": true,\n  \"message\": \"Removed from favorites\"\n}...",
+      "timestamp": "2025-12-02T18:32:11.860652"
     }
   ]
 }
