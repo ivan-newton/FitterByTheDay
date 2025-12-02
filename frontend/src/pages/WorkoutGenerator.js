@@ -194,7 +194,7 @@ const WorkoutGenerator = () => {
         <div className="grid gap-6 mb-12">
           {workoutPlan?.exercises.map((workoutEx, index) => (
             <motion.div
-              key={workoutEx.exercise.id}
+              key={`${workoutEx.exercise.id}-${index}`}
               data-testid={`exercise-card-${index}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
