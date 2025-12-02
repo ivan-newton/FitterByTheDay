@@ -172,7 +172,12 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
             response = await client.get(url, headers=headers)
             if response.status_code == 200:
                 data = response.json()
-                exercises = [Exercise(**ex) for ex in data[:50]]
+                exercises = []
+                for ex in data[:50]:
+                    # Add default gifUrl if not present
+                    if 'gifUrl' not in ex:
+                        ex['gifUrl'] = f"https://via.placeholder.com/400x400/ccff00/000000?text={ex['name'].replace(' ', '+')}"
+                    exercises.append(Exercise(**ex))
                 return exercises
             else:
                 raise HTTPException(status_code=response.status_code, detail="Failed to fetch exercises")
