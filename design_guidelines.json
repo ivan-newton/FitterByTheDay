@@ -1,0 +1,167 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "NeonPulse Fitness",
+      "archetype": "Electric & Neon",
+      "vibe": "Aggressive, Futuristic, High-Performance",
+      "core_philosophy": "Workout is a battle. The UI is your HUD."
+    },
+    "typography": {
+      "headings": {
+        "family": "Unbounded, sans-serif",
+        "weights": ["700", "900"],
+        "usage": "Hero titles, Section headers, Stats",
+        "letter_spacing": "-0.02em"
+      },
+      "body": {
+        "family": "Manrope, sans-serif",
+        "weights": ["400", "500", "600"],
+        "usage": "Paragraphs, UI labels, Data",
+        "letter_spacing": "0.01em"
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "usage": "Timers, Rep counts, Technical data"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": {
+          "default": "#050505",
+          "paper": "#0a0a0a",
+          "subtle": "#121212"
+        },
+        "primary": {
+          "main": "#ccff00",
+          "glow": "rgba(204, 255, 0, 0.5)",
+          "text": "#000000"
+        },
+        "secondary": {
+          "main": "#0ea5e9",
+          "glow": "rgba(14, 165, 233, 0.5)"
+        },
+        "accent": {
+          "hot_pink": "#ff0099",
+          "cyber_yellow": "#ffea00"
+        },
+        "text": {
+          "primary": "#ffffff",
+          "secondary": "#a1a1aa",
+          "muted": "#52525b"
+        },
+        "border": {
+          "default": "#27272a",
+          "active": "#ccff00"
+        }
+      },
+      "gradients": {
+        "hero": "linear-gradient(180deg, rgba(5,5,5,0) 0%, #050505 100%)",
+        "neon_border": "linear-gradient(90deg, #ccff00, #0ea5e9)"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-12 lg:p-24",
+      "section_gap": "gap-16 md:gap-32",
+      "grid_gap": "gap-6"
+    },
+    "visual_enhancers": {
+      "glassmorphism": {
+        "style": "backdrop-blur-xl bg-black/40 border border-white/10",
+        "usage": "Cards, Sticky Nav, Modals"
+      },
+      "neon_glow": {
+        "style": "box-shadow: 0 0 20px var(--glow-color)",
+        "usage": "Active states, Primary Buttons, Selected Items"
+      },
+      "texture": {
+        "noise": "url('/noise.png') opacity-5",
+        "scanlines": "repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0,0,0,0.3) 3px)"
+      }
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#ccff00] text-black font-black uppercase tracking-wider hover:shadow-[0_0_20px_rgba(204,255,0,0.6)] transition-all duration-300 rounded-none skew-x-[-10deg]",
+      "secondary": "bg-transparent border border-[#ccff00] text-[#ccff00] font-bold uppercase tracking-wider hover:bg-[#ccff00]/10 transition-all duration-300 rounded-none skew-x-[-10deg]",
+      "ghost": "text-zinc-400 hover:text-white font-medium transition-colors"
+    },
+    "cards": {
+      "workout": "group relative overflow-hidden bg-zinc-900/50 border border-zinc-800 hover:border-[#ccff00] transition-all duration-300",
+      "stat": "bg-black border border-zinc-800 p-6 flex flex-col gap-2"
+    },
+    "inputs": {
+      "default": "bg-zinc-900/50 border-zinc-800 focus:border-[#ccff00] focus:ring-1 focus:ring-[#ccff00] text-white placeholder:text-zinc-600 rounded-none"
+    }
+  },
+  "layout_strategies": {
+    "landing": {
+      "type": "The Tetris Grid",
+      "description": "Asymmetrical grid with massive typography and overlapping elements."
+    },
+    "dashboard": {
+      "type": "The Control Room",
+      "description": "Dense, data-heavy grid. Dark background, bright data points."
+    },
+    "workout_mode": {
+      "type": "Focus Mode",
+      "description": "Minimal distractions. Giant timer, clear next step. High contrast."
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": {
+        "url": "https://images.unsplash.com/photo-1606335544665-96055053b5c0?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Athlete in dark gym lighting",
+        "usage": "Hero section background with heavy gradient overlay"
+      },
+      "gym_atmosphere": {
+        "url": "https://images.unsplash.com/photo-1740895307943-7878df384db1?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Dark gym equipment",
+        "usage": "Background for 'Select Equipment' or 'History' section"
+      },
+      "intense_workout": {
+        "url": "https://images.unsplash.com/photo-1730126425047-63c40f038ba6?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Man lifting heavy barbell",
+        "usage": "Motivation cards or 'Start Workout' modal"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px, sharp edges where possible"
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": [
+      "DO NOT use gradients for backgrounds. Use solid dark colors with noise texture.",
+      "DO NOT use rounded corners everywhere. Use sharp edges or minimal rounding (rounded-sm) for a 'tech' feel.",
+      "Typography is key. Use 'Unbounded' for all major headings. Import it from Google Fonts.",
+      "Animations should be snappy (duration-200 or duration-300), not floaty.",
+      "Use the 'Neon Green' (#ccff00) sparingly. It is for ATTENTION, not decoration."
+    ],
+    "muscle_map": [
+      "Create a custom SVG component for the body map.",
+      "Each muscle group (chest, back, legs, etc.) must be a separate clickable <path>.",
+      "On hover: Fill the path with #ccff00 (Neon Green) and add a glow filter.",
+      "On select: Keep the path filled and show a tooltip/label."
+    ],
+    "workout_flow": [
+      "The 'Workout Generator' should feel like a slot machine or a digital lottery.",
+      "Use 'framer-motion' to animate the exercise cards shuffling in.",
+      "The 'Active Workout' screen must be readable from 2 meters away (large text, high contrast)."
+    ]
+  },
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms.",
+    "You MUST NOT center align the app container.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠 etc.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations.",
+    "Use 'sonner' for toasts."
+  ]
+}
