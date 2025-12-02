@@ -68,9 +68,12 @@ class Exercise(BaseModel):
     bodyPart: str
     target: str
     equipment: str
-    gifUrl: str
+    gifUrl: Optional[str] = None  # Made optional since API doesn't provide this
     secondaryMuscles: List[str] = Field(default_factory=list)
     instructions: List[str] = Field(default_factory=list)
+    description: Optional[str] = None
+    difficulty: Optional[str] = None
+    category: Optional[str] = None
 
 class WorkoutExercise(BaseModel):
     exercise: Exercise
