@@ -174,9 +174,12 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
                 data = response.json()
                 exercises = []
                 for ex in data[:50]:
-                    # Add default gifUrl if not present
-                    if 'gifUrl' not in ex:
-                        ex['gifUrl'] = f"https://via.placeholder.com/400x400/ccff00/000000?text={ex['name'].replace(' ', '+')}"
+                    # Construct gifUrl from exercise ID (ExerciseDB v2 pattern)
+                    if 'gifUrl' not in ex and 'id' in ex:
+                        ex['gifUrl'] = f"https://v2.exercisedb.io/image/{ex['id']}"
+                    elif 'gifUrl' not in ex:
+                        # Fallback placeholder
+                        ex['gifUrl'] = f"https://placehold.co/400x400/0a0a0a/ccff00?text={ex['name'][:20].replace(' ', '+')}"
                     exercises.append(Exercise(**ex))
                 return exercises
             else:
