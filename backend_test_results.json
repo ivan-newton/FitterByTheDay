@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "total_tests": 6,
+    "passed_tests": 4,
+    "success_rate": 66.66666666666666,
+    "timestamp": "2025-12-02T18:31:14.847906"
+  },
+  "detailed_results": [
+    {
+      "test": "User Registration",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWE2ZDlhZC03NmM0LTQzNTktYWYyNS1kYzJkYWI5YWM2M2QiLCJleHAiOjE3NjUzMDUwNzN9.QMyJR6BVBt8F1eobWBDThXy4lk_LpAS7Fb_yo0GVZcc\",\n  \"token_ty...",
+      "timestamp": "2025-12-02T18:31:13.200458"
+    },
+    {
+      "test": "User Login",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWE2ZDlhZC03NmM0LTQzNTktYWYyNS1kYzJkYWI5YWM2M2QiLCJleHAiOjE3NjUzMDUwNzN9.QMyJR6BVBt8F1eobWBDThXy4lk_LpAS7Fb_yo0GVZcc\",\n  \"token_ty...",
+      "timestamp": "2025-12-02T18:31:13.461452"
+    },
+    {
+      "test": "Get Current User",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"baa6d9ad-76c4-4359-af25-dc2dab9ac63d\",\n  \"email\": \"test183112@fitness.com\",\n  \"username\": \"testuser183112\",\n  \"created_at\": \"2025-12-02T18:31:12.872115Z\"\n}...",
+      "timestamp": "2025-12-02T18:31:13.501891"
+    },
+    {
+      "test": "Get Body Parts",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"bodyParts\": [\n    \"chest\",\n    \"back\",\n    \"shoulders\",\n    \"upper arms\",\n    \"lower arms\",\n    \"upper legs\",\n    \"lower legs\",\n    \"waist\",\n    \"cardio\"\n  ]\n}...",
+      "timestamp": "2025-12-02T18:31:13.539096"
+    },
+    {
+      "test": "Get Exercises by Body Part",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Error: {'detail': \"Error fetching exercises: 1 validation error for Exercise\\ngifUrl\\n  Field required [type=missing, input_value={'bodyPart': 'chest', 'eq... 'category': 'strength'}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\"}",
+      "timestamp": "2025-12-02T18:31:14.543215"
+    },
+    {
+      "test": "Generate Workout",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Error: {'detail': \"Error fetching exercises: 1 validation error for Exercise\\ngifUrl\\n  Field required [type=missing, input_value={'bodyPart': 'chest', 'eq... 'category': 'strength'}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\"}",
+      "timestamp": "2025-12-02T18:31:14.846966"
+    }
+  ]
+}
