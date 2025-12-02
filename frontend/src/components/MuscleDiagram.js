@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 const MuscleDiagram = ({ onSelect, selected }) => {
   const bodyParts = [
     { id: 'chest', label: 'Chest', x: 150, y: 100 },
-    { id: 'back', label: 'Back', x: 150, y: 160 },
+    { id: 'back', label: 'Back', x: 250, y: 160 },
     { id: 'shoulders', label: 'Shoulders', x: 150, y: 80 },
     { id: 'upper arms', label: 'Arms', x: 80, y: 120 },
     { id: 'upper legs', label: 'Legs', x: 150, y: 240 },
