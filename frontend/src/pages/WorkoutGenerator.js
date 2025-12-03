@@ -150,7 +150,7 @@ const WorkoutGenerator = () => {
             <div className="flex items-center gap-2 bg-zinc-900 px-4 py-2 border border-zinc-800">
               <Target className="w-4 h-4 text-[#ccff00]" />
               <span className="text-zinc-400">Target:</span>
-              <span className="font-bold uppercase">{bodyPart}</span>
+              <span className="font-bold uppercase">{bodyParts?.join(', ')}</span>
             </div>
             <div className="flex items-center gap-2 bg-zinc-900 px-4 py-2 border border-zinc-800">
               <Dumbbell className="w-4 h-4 text-[#ccff00]" />
