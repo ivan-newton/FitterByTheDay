@@ -78,7 +78,7 @@ const IntensitySelection = () => {
           className="text-center mb-12"
         >
           <h1 className="text-4xl sm:text-5xl font-black mb-4">
-            CHOOSE YOUR
+            SELECT YOUR
             <span className="block text-[#ccff00] mt-2">INTENSITY</span>
           </h1>
           <p className="text-xl text-zinc-400">Training: <span className="text-white font-bold uppercase">{bodyPart}</span></p>
