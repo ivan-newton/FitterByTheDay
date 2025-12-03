@@ -11,7 +11,7 @@ const IntensitySelection = () => {
   const [intensity, setIntensity] = useState(null);
   const [duration, setDuration] = useState(45);
 
-  if (!bodyPart) {
+  if (!bodyParts || bodyParts.length === 0) {
     navigate('/body-part');
     return null;
   }
