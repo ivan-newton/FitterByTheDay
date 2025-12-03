@@ -9,10 +9,10 @@ const WelcomeScreen = () => {
     <div className="welcome-screen relative min-h-screen">
       {/* Background Image */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
         style={{
-          backgroundImage: 'url(https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop)',
-          filter: 'grayscale(20%)'
+          backgroundImage: 'url(https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/kjbweavq_homepage.jpeg)',
+          filter: 'grayscale(30%)'
         }}
       />
       
