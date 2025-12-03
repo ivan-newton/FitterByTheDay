@@ -64,7 +64,7 @@ const IntensitySelection = () => {
         <div className="flex items-center justify-between mb-12">
           <button
             data-testid="back-to-body-part-btn"
-            onClick={() => navigate('/body-part')}
+            onClick={() => navigate('/body-part', { state: { bodyParts } })}
             className="text-zinc-400 hover:text-[#ccff00] transition-colors duration-300 flex items-center gap-2"
           >
             <ArrowLeft className="w-5 h-5" />
