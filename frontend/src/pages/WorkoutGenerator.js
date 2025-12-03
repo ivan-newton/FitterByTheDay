@@ -121,7 +121,7 @@ const WorkoutGenerator = () => {
         <div className="flex items-center justify-between mb-8">
           <button
             data-testid="back-btn"
-            onClick={() => navigate('/intensity', { state: { bodyPart } })}
+            onClick={() => navigate('/intensity', { state: { bodyParts } })}
             className="text-zinc-400 hover:text-[#ccff00] transition-colors duration-300 flex items-center gap-2"
           >
             <ArrowLeft className="w-5 h-5" />
