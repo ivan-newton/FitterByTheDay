@@ -185,7 +185,7 @@ const FavoritesScreen = () => {
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h3 className="text-2xl font-black uppercase mb-2">
-                          {fav.workout_plan.body_part}
+                          {fav.workout_plan.body_parts?.join(', ') || fav.workout_plan.body_part}
                         </h3>
                         <div className="flex gap-2 flex-wrap">
                           <span className="px-3 py-1 bg-[#ccff00] text-black text-sm font-bold">
