@@ -12,7 +12,7 @@ const BodyPartSelection = () => {
   const muscleImages = {
     'chest': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hivb96ca_chestworkoutselection.jpg.webp',
     'back': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hnha8td1_backworkoutselection.jpg',
-    'shoulders': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hnha8td1_backworkoutselection.jpg',
+    'shoulders': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/alb73vjz_shoulderworkoutselection.jpg',
     'arms': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/d24bcxla_armworkoutselection.jpg',
     'legs': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/lwl2v37y_legworkoutselection.png',
     'core': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/shxvuxba_coreworkoutselection.jpg',
