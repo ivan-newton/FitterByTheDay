@@ -165,7 +165,10 @@ def get_sets_reps_rest(intensity: str):
     return intensity_map.get(intensity.lower(), intensity_map["medium"])
 
 async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
-    url = f"https://{RAPIDAPI_HOST}/exercises/bodyPart/{body_part}"
+    # Map our friendly name to API name
+    api_body_part = BODY_PART_MAPPING.get(body_part, body_part)
+    
+    url = f"https://{RAPIDAPI_HOST}/exercises/bodyPart/{api_body_part}"
     headers = {
         "x-rapidapi-key": RAPIDAPI_KEY,
         "x-rapidapi-host": RAPIDAPI_HOST
@@ -186,6 +189,7 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
                     # Ensure gifUrl exists, construct from exercise ID if missing
                     if 'gifUrl' not in ex or not ex['gifUrl']:
                         if 'id' in ex:
+                            # Use the image endpoint from exercisedb
                             ex['gifUrl'] = f"https://{RAPIDAPI_HOST}/image/{ex['id']}"
                         else:
                             # Fallback placeholder
@@ -193,7 +197,7 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
                     exercises.append(Exercise(**ex))
                 return exercises
             else:
-                raise HTTPException(status_code=response.status_code, detail="Failed to fetch exercises")
+                raise HTTPException(status_code=response.status_code, detail=f"Failed to fetch exercises for {body_part}")
         except httpx.TimeoutException:
             raise HTTPException(status_code=504, detail="ExerciseDB API timeout")
         except Exception as e:
