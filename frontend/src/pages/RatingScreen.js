@@ -153,7 +153,7 @@ const RatingScreen = () => {
             disabled={rating === 0 || saving}
             className="w-full primary-btn py-5 disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            {saving ? 'SAVING...' : 'SAVE TO HISTORY'}
+            {saving ? 'LOGGING...' : 'COMPLETE & LOG WORKOUT'}
           </motion.button>
         </motion.div>
       </div>
