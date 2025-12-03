@@ -189,7 +189,8 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
                 data = response.json()
                 exercises = []
                 for ex in data:
-                    ex['gifUrl'] = f"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/{ex['id']}/images/0.jpg"
+                    # Use fitness themed stock images
+                    ex['gifUrl'] = f"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&q=80"
                     exercises.append(Exercise(**ex))
                 return exercises
             else:
