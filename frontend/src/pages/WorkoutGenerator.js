@@ -53,11 +53,9 @@ const WorkoutGenerator = () => {
   const handleSwapExercise = async (exerciseId) => {
     setSwapping(exerciseId);
     try {
-      const response = await axios.post(`${API}/workouts/swap-exercise`, null, {
-        params: {
-          body_part: bodyPart,
-          exercise_id: exerciseId
-        }
+      const response = await axios.post(`${API}/workouts/swap-exercise`, {
+        body_parts: bodyParts,
+        exercise_id: exerciseId
       });
       
       const newExercise = response.data.exercise;
