@@ -24,7 +24,8 @@ const IntensitySelection = () => {
       sets: '2-3 Sets',
       reps: '12-15 Reps',
       rest: '60s Rest',
-      color: '#0ea5e9'
+      color: '#0ea5e9',
+      bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/8ionxnw1_lightworkout.jpg'
     },
     {
       id: 'medium',
@@ -33,7 +34,8 @@ const IntensitySelection = () => {
       sets: '3-4 Sets',
       reps: '8-12 Reps',
       rest: '90s Rest',
-      color: '#ccff00'
+      color: '#ccff00',
+      bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/638zfrb5_moderateworkout.jpg'
     },
     {
       id: 'hard',
@@ -42,7 +44,8 @@ const IntensitySelection = () => {
       sets: '4-5 Sets',
       reps: '6-10 Reps',
       rest: '120s Rest',
-      color: '#ff0099'
+      color: '#ff0099',
+      bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/u1swkz35_itenseworkout.jpg'
     }
   ];
 
@@ -98,11 +101,23 @@ const IntensitySelection = () => {
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -10 }}
                 onClick={() => setIntensity(level.id)}
-                className={`intensity-card ${
+                className={`intensity-card relative overflow-hidden cursor-pointer ${
                   isSelected ? 'selected' : ''
-                } cursor-pointer`}
+                }`}
+                style={{
+                  backgroundImage: `url(${level.bgImage})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
               >
-                <div className="text-center">
+                {/* Dark overlay for readability */}
+                <div className={`absolute inset-0 transition-all duration-300 ${
+                  isSelected 
+                    ? 'bg-black/40' 
+                    : 'bg-black/70 hover:bg-black/50'
+                }`} />
+                
+                <div className="relative z-10 text-center">
                   <Icon
                     className="w-16 h-16 mx-auto mb-4"
                     style={{ color: isSelected ? level.color : '#52525b' }}
@@ -111,15 +126,15 @@ const IntensitySelection = () => {
                   
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between items-center">
-                      <span className="text-zinc-500">Sets:</span>
+                      <span className="text-zinc-400">Sets:</span>
                       <span className="font-bold mono">{level.sets}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-zinc-500">Reps:</span>
+                      <span className="text-zinc-400">Reps:</span>
                       <span className="font-bold mono">{level.reps}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-zinc-500">Rest:</span>
+                      <span className="text-zinc-400">Rest:</span>
                       <span className="font-bold mono">{level.rest}</span>
                     </div>
                   </div>
