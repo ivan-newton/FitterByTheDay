@@ -22,14 +22,6 @@ const RatingScreen = () => {
     return null;
   }
 
-  const emojis = [
-    { rating: 1, emoji: '😔', label: 'Poor' },
-    { rating: 2, emoji: '😐', label: 'Fair' },
-    { rating: 3, emoji: '🙂', label: 'Good' },
-    { rating: 4, emoji: '😄', label: 'Great' },
-    { rating: 5, emoji: '😎', label: 'Excellent' }
-  ];
-
   const handleSubmit = async () => {
     if (rating === 0) {
       toast.error('Please select a rating');
@@ -95,21 +87,25 @@ const RatingScreen = () => {
           </p>
 
           <div className="glass p-12 mb-8">
-            <div className="flex justify-center gap-8 mb-8">
-              {emojis.map((item) => (
+            <div className="flex justify-center gap-4 mb-8">
+              {[1, 2, 3, 4, 5].map((star) => (
                 <motion.button
-                  key={item.rating}
-                  data-testid={`rating-${item.rating}`}
+                  key={star}
+                  data-testid={`rating-${star}`}
                   whileHover={{ scale: 1.2 }}
                   whileTap={{ scale: 0.9 }}
-                  onMouseEnter={() => setHoveredRating(item.rating)}
+                  onMouseEnter={() => setHoveredRating(star)}
                   onMouseLeave={() => setHoveredRating(0)}
-                  onClick={() => setRating(item.rating)}
-                  className={`rating-emoji ${
-                    (rating >= item.rating || hoveredRating >= item.rating) ? 'selected' : ''
-                  }`}
+                  onClick={() => setRating(star)}
+                  className="transition-all duration-200"
                 >
-                  {item.emoji}
+                  <Star
+                    className={`w-16 h-16 ${
+                      star <= (hoveredRating || rating)
+                        ? 'text-[#ccff00] fill-[#ccff00]'
+                        : 'text-zinc-700'
+                    }`}
+                  />
                 </motion.button>
               ))}
             </div>
@@ -121,7 +117,7 @@ const RatingScreen = () => {
                 className="text-center"
               >
                 <p className="text-2xl font-bold text-[#ccff00]">
-                  {emojis[Math.max(rating, hoveredRating) - 1].label}
+                  {Math.max(rating, hoveredRating)} / 5 Stars
                 </p>
               </motion.div>
             )}

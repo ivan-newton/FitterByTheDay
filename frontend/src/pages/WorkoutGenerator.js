@@ -59,7 +59,7 @@ const WorkoutGenerator = () => {
       });
       
       const newExercise = response.data.exercise;
-      const setsRepsRest = workoutPlan.exercises[0];
+      const setsRepsRest = workoutPlan.exercises.find(ex => ex.exercise.id === exerciseId);
       
       setWorkoutPlan(prev => ({
         ...prev,
@@ -204,6 +204,9 @@ const WorkoutGenerator = () => {
                   src={workoutEx.exercise.gifUrl}
                   alt={workoutEx.exercise.name}
                   className="w-full aspect-square object-cover bg-zinc-900"
+                  onError={(e) => {
+                    e.target.src = `https://placehold.co/400x400/0a0a0a/ccff00?text=${encodeURIComponent(workoutEx.exercise.name.substring(0, 20))}`;
+                  }}
                 />
               </div>
 

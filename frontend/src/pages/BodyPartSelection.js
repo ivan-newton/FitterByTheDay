@@ -8,11 +8,10 @@ const BodyPartSelection = () => {
   const location = useLocation();
   const [selectedBodyParts, setSelectedBodyParts] = useState(location.state?.bodyParts || []);
 
-  // Muscle group images mapping
   const muscleImages = {
     'chest': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hivb96ca_chestworkoutselection.jpg.webp',
     'back': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hnha8td1_backworkoutselection.jpg',
-    'shoulders': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/alb73vjz_shoulderworkoutselection.jpg',
+    'shoulders': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/o7pfegso_shoulderworkoutselection.jpg',
     'arms': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/d24bcxla_armworkoutselection.jpg',
     'legs': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/lwl2v37y_legworkoutselection.png',
     'core': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/shxvuxba_coreworkoutselection.jpg',
@@ -72,7 +71,6 @@ const BodyPartSelection = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Selection Grid */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -137,64 +135,48 @@ const BodyPartSelection = () => {
             )}
           </motion.div>
 
-          {/* Dynamic Image Display */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="relative"
+            className="relative min-h-[400px]"
           >
-            <AnimatePresence mode="wait">
-              {selectedBodyParts.length > 0 ? (
-                <motion.div
-                  key={selectedBodyParts.join('-')}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  className="grid gap-4"
-                  style={{
-                    gridTemplateColumns: selectedBodyParts.length === 1 ? '1fr' : 
-                                       selectedBodyParts.length === 2 ? 'repeat(2, 1fr)' :
-                                       selectedBodyParts.length <= 4 ? 'repeat(2, 1fr)' :
-                                       'repeat(3, 1fr)'
-                  }}
-                >
-                  {selectedBodyParts.map((partId, index) => (
-                    <motion.div
-                      key={partId}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className="relative overflow-hidden border-2 border-[#ccff00] neon-glow"
-                    >
-                      <img
-                        src={muscleImages[partId]}
-                        alt={partId}
-                        className="w-full h-64 object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                      />
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4">
-                        <p className="text-[#ccff00] font-black text-xl uppercase text-center">
-                          {bodyParts.find(p => p.id === partId)?.label}
-                        </p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="placeholder"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="flex items-center justify-center h-full min-h-[400px] border-2 border-dashed border-zinc-800"
-                >
-                  <div className="text-center text-zinc-600">
-                    <p className="text-xl font-bold mb-2">Select muscle groups</p>
-                    <p className="text-sm">Images will appear here</p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {selectedBodyParts.length > 0 ? (
+              <motion.div
+                key={selectedBodyParts.join('-')}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="grid gap-4"
+                style={{
+                  gridTemplateColumns: selectedBodyParts.length === 1 ? '1fr' : 
+                                     selectedBodyParts.length === 2 ? 'repeat(2, 1fr)' :
+                                     selectedBodyParts.length <= 4 ? 'repeat(2, 1fr)' :
+                                     'repeat(3, 1fr)'
+                }}
+              >
+                {selectedBodyParts.map((partId, index) => (
+                  <motion.div
+                    key={partId}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="relative overflow-hidden border-2 border-[#ccff00] neon-glow"
+                  >
+                    <img
+                      src={muscleImages[partId]}
+                      alt={partId}
+                      className="w-full h-64 object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4">
+                      <p className="text-[#ccff00] font-black text-xl uppercase text-center">
+                        {bodyParts.find(p => p.id === partId)?.label}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            ) : null}
           </motion.div>
         </div>
       </div>

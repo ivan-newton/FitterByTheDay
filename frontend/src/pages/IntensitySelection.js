@@ -24,6 +24,7 @@ const IntensitySelection = () => {
       sets: '2-3 Sets',
       reps: '12-15 Reps',
       rest: '60s Rest',
+      description: 'Endurance & Stamina',
       color: '#0ea5e9',
       bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/8ionxnw1_lightworkout.jpg'
     },
@@ -34,16 +35,18 @@ const IntensitySelection = () => {
       sets: '3-4 Sets',
       reps: '8-12 Reps',
       rest: '90s Rest',
+      description: 'Muscle Building',
       color: '#ccff00',
       bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/638zfrb5_moderateworkout.jpg'
     },
     {
-      id: 'hard',
-      label: 'HARD',
+      id: 'high',
+      label: 'HIGH',
       icon: Flame,
       sets: '4-5 Sets',
       reps: '6-10 Reps',
       rest: '120s Rest',
+      description: 'Strength & Power',
       color: '#ff0099',
       bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/u1swkz35_itenseworkout.jpg'
     }
@@ -78,8 +81,7 @@ const IntensitySelection = () => {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
+          className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-black mb-4">
             SELECT YOUR
             <span className="block text-[#ccff00] mt-2">INTENSITY</span>
@@ -101,20 +103,15 @@ const IntensitySelection = () => {
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -10 }}
                 onClick={() => setIntensity(level.id)}
-                className={`intensity-card relative overflow-hidden cursor-pointer ${
-                  isSelected ? 'selected' : ''
-                }`}
+                className="intensity-card relative overflow-hidden cursor-pointer"
                 style={{
                   backgroundImage: `url(${level.bgImage})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center'
                 }}
               >
-                {/* Dark overlay for readability */}
                 <div className={`absolute inset-0 transition-all duration-300 ${
-                  isSelected 
-                    ? 'bg-black/40' 
-                    : 'bg-black/70 hover:bg-black/50'
+                  isSelected ? 'bg-black/40' : 'bg-black/70 hover:bg-black/50'
                 }`} />
                 
                 <div className="relative z-10 text-center">
@@ -122,7 +119,8 @@ const IntensitySelection = () => {
                     className="w-16 h-16 mx-auto mb-4"
                     style={{ color: isSelected ? level.color : '#52525b' }}
                   />
-                  <h3 className="text-2xl font-black mb-6">{level.label}</h3>
+                  <h3 className="text-2xl font-black mb-2">{level.label}</h3>
+                  <p className="text-sm text-zinc-400 mb-6">{level.description}</p>
                   
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between items-center">

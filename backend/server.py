@@ -18,29 +18,33 @@ import random
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Password hashing
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-# JWT settings
 JWT_SECRET = os.environ.get('JWT_SECRET')
 JWT_ALGORITHM = os.environ.get('JWT_ALGORITHM', 'HS256')
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.environ.get('ACCESS_TOKEN_EXPIRE_MINUTES', 10080))
 
-# RapidAPI settings
 RAPIDAPI_KEY = os.environ.get('RAPIDAPI_KEY')
 RAPIDAPI_HOST = os.environ.get('RAPIDAPI_HOST')
 
-# Create the main app
 app = FastAPI(title="Fitter By the Day API")
 api_router = APIRouter(prefix="/api")
 security = HTTPBearer()
 
-# Models
+BODY_PART_MAPPING = {
+    "chest": "chest",
+    "back": "back",
+    "shoulders": "shoulders",
+    "arms": "upper arms",
+    "legs": "upper legs",
+    "core": "waist",
+    "cardio": "cardio"
+}
+
 class User(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -72,7 +76,7 @@ class Exercise(BaseModel):
     bodyPart: str
     target: str
     equipment: str
-    gifUrl: Optional[str] = None
+    gifUrl: str
     secondaryMuscles: List[str] = Field(default_factory=list)
     instructions: List[str] = Field(default_factory=list)
     description: Optional[str] = None
@@ -89,14 +93,14 @@ class WorkoutPlan(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     user_id: str
-    body_parts: List[str]  # Changed to support multiple body parts
+    body_parts: List[str]
     intensity: str
     duration: int
     exercises: List[WorkoutExercise]
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class WorkoutPlanCreate(BaseModel):
-    body_parts: List[str]  # Changed to support multiple body parts
+    body_parts: List[str]
     intensity: str
     duration: int
 
@@ -112,6 +116,10 @@ class WorkoutRating(BaseModel):
     workout_id: str
     rating: int
 
+class SwapExerciseRequest(BaseModel):
+    body_parts: List[str]
+    exercise_id: str
+
 class FavoriteExercise(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -126,7 +134,6 @@ class FavoritePlan(BaseModel):
     workout_plan: WorkoutPlan
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-# Helper functions
 def hash_password(password: str) -> str:
     return pwd_context.hash(password)
 
@@ -160,12 +167,11 @@ def get_sets_reps_rest(intensity: str):
     intensity_map = {
         "light": {"sets": "2-3", "reps": "12-15", "rest": "60s"},
         "medium": {"sets": "3-4", "reps": "8-12", "rest": "90s"},
-        "hard": {"sets": "4-5", "reps": "6-10", "rest": "120s"}
+        "high": {"sets": "4-5", "reps": "6-10", "rest": "120s"}
     }
     return intensity_map.get(intensity.lower(), intensity_map["medium"])
 
 async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
-    # Map our friendly name to API name
     api_body_part = BODY_PART_MAPPING.get(body_part, body_part)
     
     url = f"https://{RAPIDAPI_HOST}/exercises/bodyPart/{api_body_part}"
@@ -174,10 +180,7 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
         "x-rapidapi-host": RAPIDAPI_HOST
     }
     
-    params = {
-        "limit": "50",
-        "offset": "0"
-    }
+    params = {"limit": "50", "offset": "0"}
     
     async with httpx.AsyncClient(timeout=30.0) as client:
         try:
@@ -186,14 +189,7 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
                 data = response.json()
                 exercises = []
                 for ex in data:
-                    # Ensure gifUrl exists, construct from exercise ID if missing
-                    if 'gifUrl' not in ex or not ex['gifUrl']:
-                        if 'id' in ex:
-                            # Use the image endpoint from exercisedb
-                            ex['gifUrl'] = f"https://{RAPIDAPI_HOST}/image/{ex['id']}"
-                        else:
-                            # Fallback placeholder
-                            ex['gifUrl'] = f"https://placehold.co/400x400/0a0a0a/ccff00?text={ex.get('name', 'Exercise')[:20].replace(' ', '+')}"
+                    ex['gifUrl'] = f"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/{ex['id']}/images/0.jpg"
                     exercises.append(Exercise(**ex))
                 return exercises
             else:
@@ -203,7 +199,6 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"Error fetching exercises: {str(e)}")
 
-# Auth endpoints
 @api_router.post("/auth/register", response_model=Token)
 async def register(user_data: UserCreate):
     existing_user = await db.users.find_one({"email": user_data.email}, {"_id": 0})
@@ -243,23 +238,9 @@ async def login(user_data: UserLogin):
 async def get_me(current_user: User = Depends(get_current_user)):
     return current_user
 
-# Body part mapping - our friendly names to API names
-BODY_PART_MAPPING = {
-    "chest": "chest",
-    "back": "back",
-    "shoulders": "shoulders",
-    "arms": "upper arms",
-    "legs": "upper legs",
-    "core": "waist",
-    "cardio": "cardio"
-}
-
-# Exercise endpoints
 @api_router.get("/exercises/body-parts")
 async def get_body_parts():
-    body_parts = [
-        "chest", "back", "shoulders", "arms", "legs", "core", "cardio"
-    ]
+    body_parts = ["chest", "back", "shoulders", "arms", "legs", "core", "cardio"]
     return {"bodyParts": body_parts}
 
 @api_router.get("/exercises/body-part/{body_part}")
@@ -267,13 +248,11 @@ async def get_exercises_by_body_part(body_part: str, current_user: User = Depend
     exercises = await fetch_exercises_from_api(body_part)
     return {"exercises": [ex.model_dump() for ex in exercises]}
 
-# Workout endpoints
 @api_router.post("/workouts/generate", response_model=WorkoutPlan)
 async def generate_workout(
     workout_data: WorkoutPlanCreate,
     current_user: User = Depends(get_current_user)
 ):
-    # Fetch exercises for all selected body parts
     all_exercises = []
     for body_part in workout_data.body_parts:
         exercises = await fetch_exercises_from_api(body_part)
@@ -282,7 +261,6 @@ async def generate_workout(
     if not all_exercises:
         raise HTTPException(status_code=404, detail="No exercises found for selected body parts")
     
-    # Remove duplicates based on exercise ID
     unique_exercises = {ex.id: ex for ex in all_exercises}.values()
     unique_exercises_list = list(unique_exercises)
     
@@ -313,17 +291,15 @@ async def generate_workout(
 
 @api_router.post("/workouts/swap-exercise")
 async def swap_exercise(
-    body_parts: List[str],
-    exercise_id: str,
+    swap_request: SwapExerciseRequest,
     current_user: User = Depends(get_current_user)
 ):
-    # Fetch exercises from all selected body parts
     all_exercises = []
-    for body_part in body_parts:
+    for body_part in swap_request.body_parts:
         exercises = await fetch_exercises_from_api(body_part)
         all_exercises.extend(exercises)
     
-    available_exercises = [ex for ex in all_exercises if ex.id != exercise_id]
+    available_exercises = [ex for ex in all_exercises if ex.id != swap_request.exercise_id]
     
     if not available_exercises:
         raise HTTPException(status_code=404, detail="No alternative exercises found")
@@ -331,7 +307,6 @@ async def swap_exercise(
     new_exercise = random.choice(available_exercises)
     return {"exercise": new_exercise.model_dump()}
 
-# History endpoints
 @api_router.post("/history", response_model=WorkoutHistory)
 async def save_workout_history(
     workout_plan: WorkoutPlan,
@@ -377,7 +352,6 @@ async def update_rating(
     
     return {"success": True, "message": "Rating updated"}
 
-# Favorites endpoints
 @api_router.post("/favorites/exercises", response_model=FavoriteExercise)
 async def add_favorite_exercise(
     exercise: Exercise,
@@ -461,7 +435,6 @@ async def remove_favorite_plan(
     
     return {"success": True, "message": "Removed from favorites"}
 
-# Include router
 app.include_router(api_router)
 
 app.add_middleware(
