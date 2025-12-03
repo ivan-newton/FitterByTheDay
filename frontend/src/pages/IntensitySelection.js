@@ -81,7 +81,7 @@ const IntensitySelection = () => {
             SELECT YOUR
             <span className="block text-[#ccff00] mt-2">INTENSITY</span>
           </h1>
-          <p className="text-xl text-zinc-400">Training: <span className="text-white font-bold uppercase">{bodyPart}</span></p>
+          <p className="text-xl text-zinc-400">Training: <span className="text-white font-bold uppercase">{bodyParts.join(', ')}</span></p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6 mb-12">
