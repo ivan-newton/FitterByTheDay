@@ -9,15 +9,15 @@ const WelcomeScreen = () => {
     <div className="welcome-screen relative min-h-screen">
       {/* Background Image */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100"
         style={{
           backgroundImage: 'url(https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/kjbweavq_homepage.jpeg)',
-          filter: 'grayscale(30%)'
+          filter: 'grayscale(20%) brightness(0.7)'
         }}
       />
       
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/80 via-[#050505]/90 to-[#050505]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/70 via-[#050505]/80 to-[#050505]" />
 
       {/* Login button - top right */}
       <div className="absolute top-6 right-6 z-20">
