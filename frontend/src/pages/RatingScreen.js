@@ -131,8 +131,8 @@ const RatingScreen = () => {
             <h3 className="text-lg font-bold mb-4 text-zinc-400">WORKOUT SUMMARY</h3>
             <div className="grid grid-cols-3 gap-4 text-sm">
               <div>
-                <div className="text-zinc-500 mb-1">Body Part</div>
-                <div className="font-bold uppercase">{workoutPlan.body_part}</div>
+                <div className="text-zinc-500 mb-1">Body Parts</div>
+                <div className="font-bold uppercase">{workoutPlan.body_parts?.join(', ')}</div>
               </div>
               <div>
                 <div className="text-zinc-500 mb-1">Intensity</div>
