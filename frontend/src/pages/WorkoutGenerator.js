@@ -14,14 +14,14 @@ const API = `${BACKEND_URL}/api`;
 const WorkoutGenerator = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { bodyPart, intensity, duration } = location.state || {};
+  const { bodyParts, intensity, duration } = location.state || {};
 
   const [workoutPlan, setWorkoutPlan] = useState(null);
   const [loading, setLoading] = useState(true);
   const [swapping, setSwapping] = useState(null);
 
   useEffect(() => {
-    if (!bodyPart || !intensity || !duration) {
+    if (!bodyParts || !intensity || !duration) {
       navigate('/body-part');
       return;
     }
@@ -32,7 +32,7 @@ const WorkoutGenerator = () => {
     setLoading(true);
     try {
       const response = await axios.post(`${API}/workouts/generate`, {
-        body_part: bodyPart,
+        body_parts: bodyParts,
         intensity,
         duration
       });
