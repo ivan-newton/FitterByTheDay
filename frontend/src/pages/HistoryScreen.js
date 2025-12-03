@@ -142,7 +142,7 @@ const HistoryScreen = () => {
                   <div className="flex justify-between items-center">
                     <div className="flex-1">
                       <div className="flex items-center gap-4 mb-2">
-                        <h3 className="text-xl font-black uppercase">{item.workout_plan.body_part}</h3>
+                        <h3 className="text-xl font-black uppercase">{item.workout_plan.body_parts?.join(', ') || item.workout_plan.body_part}</h3>
                         <span className="px-3 py-1 bg-zinc-800 text-zinc-300 text-sm font-bold">
                           {item.workout_plan.intensity}
                         </span>
