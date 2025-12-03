@@ -239,6 +239,17 @@ async def login(user_data: UserLogin):
 async def get_me(current_user: User = Depends(get_current_user)):
     return current_user
 
+# Body part mapping - our friendly names to API names
+BODY_PART_MAPPING = {
+    "chest": "chest",
+    "back": "back",
+    "shoulders": "shoulders",
+    "arms": "upper arms",
+    "legs": "upper legs",
+    "core": "waist",
+    "cardio": "cardio"
+}
+
 # Exercise endpoints
 @api_router.get("/exercises/body-parts")
 async def get_body_parts():
