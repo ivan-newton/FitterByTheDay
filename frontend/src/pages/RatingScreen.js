@@ -110,17 +110,7 @@ const RatingScreen = () => {
               ))}
             </div>
 
-            {(rating > 0 || hoveredRating > 0) && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center"
-              >
-                <p className="text-2xl font-bold text-[#ccff00]">
-                  {Math.max(rating, hoveredRating)} / 5 Stars
-                </p>
-              </motion.div>
-            )}
+            {/* Removed star count display per user request */}
           </div>
 
           <div className="mb-8 p-6 bg-zinc-900 border border-zinc-800">
