@@ -50,7 +50,7 @@ const IntensitySelection = () => {
     if (intensity) {
       navigate('/workout', {
         state: {
-          bodyPart,
+          bodyParts,
           intensity,
           duration
         }
