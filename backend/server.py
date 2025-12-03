@@ -171,19 +171,25 @@ async def fetch_exercises_from_api(body_part: str) -> List[Exercise]:
         "x-rapidapi-host": RAPIDAPI_HOST
     }
     
+    params = {
+        "limit": "50",
+        "offset": "0"
+    }
+    
     async with httpx.AsyncClient(timeout=30.0) as client:
         try:
-            response = await client.get(url, headers=headers)
+            response = await client.get(url, headers=headers, params=params)
             if response.status_code == 200:
                 data = response.json()
                 exercises = []
-                for ex in data[:50]:
-                    # Construct gifUrl from exercise ID (ExerciseDB v2 pattern)
-                    if 'gifUrl' not in ex and 'id' in ex:
-                        ex['gifUrl'] = f"https://v2.exercisedb.io/image/{ex['id']}"
-                    elif 'gifUrl' not in ex:
-                        # Fallback placeholder
-                        ex['gifUrl'] = f"https://placehold.co/400x400/0a0a0a/ccff00?text={ex['name'][:20].replace(' ', '+')}"
+                for ex in data:
+                    # Ensure gifUrl exists, construct from exercise ID if missing
+                    if 'gifUrl' not in ex or not ex['gifUrl']:
+                        if 'id' in ex:
+                            ex['gifUrl'] = f"https://{RAPIDAPI_HOST}/image/{ex['id']}"
+                        else:
+                            # Fallback placeholder
+                            ex['gifUrl'] = f"https://placehold.co/400x400/0a0a0a/ccff00?text={ex.get('name', 'Exercise')[:20].replace(' ', '+')}"
                     exercises.append(Exercise(**ex))
                 return exercises
             else:
