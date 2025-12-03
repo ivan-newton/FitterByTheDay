@@ -14,6 +14,8 @@ const AuthScreen = ({ onLogin }) => {
   const [formData, setFormData] = useState({
     email: '',
     username: '',
+    first_name: '',
+    last_name: '',
     password: ''
   });
   const [loading, setLoading] = useState(false);
