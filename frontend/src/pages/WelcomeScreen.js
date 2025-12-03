@@ -1,39 +1,76 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Dumbbell, Zap } from 'lucide-react';
+import { Dumbbell, LogIn } from 'lucide-react';
 
 const WelcomeScreen = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="welcome-screen relative">
+    <div className="welcome-screen relative min-h-screen">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+        style={{
+          backgroundImage: 'url(https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop)',
+          filter: 'grayscale(20%)'
+        }}
+      />
+      
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/80 via-[#050505]/90 to-[#050505]" />
+
+      {/* Login button - top right */}
+      <div className="absolute top-6 right-6 z-20">
+        <motion.button
+          data-testid="top-login-btn"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => navigate('/auth')}
+          className="px-6 py-2 bg-[#ccff00] text-black font-bold uppercase tracking-wider transition-all duration-300 hover:shadow-[0_0_20px_rgba(204,255,0,0.6)] flex items-center gap-2"
+        >
+          <LogIn className="w-4 h-4" />
+          Login
+        </motion.button>
+      </div>
+
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="relative z-10 text-center px-6 max-w-5xl"
+        className="relative z-10 text-center px-6 max-w-6xl mx-auto flex flex-col items-center justify-center min-h-screen"
       >
+        {/* App Name */}
         <motion.div
-          initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="mb-8 flex justify-center"
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="mb-8"
         >
-          <div className="relative">
-            <Dumbbell className="w-24 h-24 text-[#ccff00]" strokeWidth={1.5} />
-            <Zap className="w-12 h-12 text-[#ccff00] absolute -top-2 -right-2 animate-pulse" />
-          </div>
+          <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black mb-2 leading-tight" style={{ fontFamily: "'Unbounded', sans-serif" }}>
+            FITTER BY
+            <br />
+            <span className="text-[#ccff00]">THE DAY</span>
+          </h1>
         </motion.div>
 
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black mb-6 leading-tight">
-          WHAT ARE WE
-          <br />
-          <span className="text-[#ccff00]">TRAINING</span> TODAY?
-        </h1>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="mb-6"
+        >
+          <Dumbbell className="w-16 h-16 text-[#ccff00] mx-auto" strokeWidth={1.5} />
+        </motion.div>
 
-        <p className="text-xl sm:text-2xl text-zinc-400 mb-12 font-medium">
-          AI-Powered Workout Generator
-          <span className="block mt-2 text-base text-zinc-500">Select. Customize. Dominate.</span>
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-8 leading-tight">
+          NEW DAY,
+          <br />
+          <span className="text-[#ccff00]">NEW WORKOUT</span>
+        </h2>
+
+        <p className="text-lg sm:text-xl text-zinc-300 mb-12 max-w-3xl leading-relaxed font-medium">
+          Experience dynamic, personalized workouts that help you discover new exercises, 
+          stay challenged, and enjoy your time in the gym. Powered by intelligent AI training.
         </p>
 
         <motion.button
@@ -41,25 +78,24 @@ const WelcomeScreen = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => navigate('/auth')}
-          className="primary-btn skew-btn neon-glow-strong"
+          className="primary-btn skew-btn neon-glow-strong text-xl px-16 py-6"
         >
           <span>GET STARTED</span>
         </motion.button>
 
-        <div className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+        <div className="mt-20 grid grid-cols-2 gap-12 max-w-xl mx-auto">
           {[
             { label: '1300+', sub: 'Exercises' },
-            { label: 'AI', sub: 'Powered' },
             { label: '∞', sub: 'Variations' }
           ].map((stat, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 + i * 0.1 }}
+              transition={{ delay: 0.6 + i * 0.1 }}
               className="text-center"
             >
-              <div className="text-3xl font-black text-[#ccff00] mono">{stat.label}</div>
+              <div className="text-4xl font-black text-[#ccff00] mono">{stat.label}</div>
               <div className="text-sm text-zinc-500 uppercase tracking-wider mt-2">{stat.sub}</div>
             </motion.div>
           ))}

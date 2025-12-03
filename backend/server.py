@@ -36,7 +36,7 @@ RAPIDAPI_KEY = os.environ.get('RAPIDAPI_KEY')
 RAPIDAPI_HOST = os.environ.get('RAPIDAPI_HOST')
 
 # Create the main app
-app = FastAPI(title="NeonPulse Fitness API")
+app = FastAPI(title="Fitter By the Day API")
 api_router = APIRouter(prefix="/api")
 security = HTTPBearer()
 
@@ -46,11 +46,15 @@ class User(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     email: EmailStr
     username: str
+    first_name: str
+    last_name: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class UserCreate(BaseModel):
     email: EmailStr
     username: str
+    first_name: str
+    last_name: str
     password: str
 
 class UserLogin(BaseModel):
@@ -68,7 +72,7 @@ class Exercise(BaseModel):
     bodyPart: str
     target: str
     equipment: str
-    gifUrl: Optional[str] = None  # Made optional since API doesn't provide this
+    gifUrl: Optional[str] = None
     secondaryMuscles: List[str] = Field(default_factory=list)
     instructions: List[str] = Field(default_factory=list)
     description: Optional[str] = None
@@ -85,14 +89,14 @@ class WorkoutPlan(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     user_id: str
-    body_part: str
+    body_parts: List[str]  # Changed to support multiple body parts
     intensity: str
     duration: int
     exercises: List[WorkoutExercise]
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class WorkoutPlanCreate(BaseModel):
-    body_part: str
+    body_parts: List[str]  # Changed to support multiple body parts
     intensity: str
     duration: int
 
@@ -198,7 +202,9 @@ async def register(user_data: UserCreate):
     
     user = User(
         email=user_data.email,
-        username=user_data.username
+        username=user_data.username,
+        first_name=user_data.first_name,
+        last_name=user_data.last_name
     )
     
     user_doc = user.model_dump()
@@ -231,8 +237,7 @@ async def get_me(current_user: User = Depends(get_current_user)):
 @api_router.get("/exercises/body-parts")
 async def get_body_parts():
     body_parts = [
-        "chest", "back", "shoulders", "upper arms", "lower arms",
-        "upper legs", "lower legs", "waist", "cardio"
+        "chest", "back", "shoulders", "arms", "legs", "core", "cardio"
     ]
     return {"bodyParts": body_parts}
 
@@ -247,13 +252,21 @@ async def generate_workout(
     workout_data: WorkoutPlanCreate,
     current_user: User = Depends(get_current_user)
 ):
-    exercises = await fetch_exercises_from_api(workout_data.body_part)
+    # Fetch exercises for all selected body parts
+    all_exercises = []
+    for body_part in workout_data.body_parts:
+        exercises = await fetch_exercises_from_api(body_part)
+        all_exercises.extend(exercises)
     
-    if not exercises:
-        raise HTTPException(status_code=404, detail="No exercises found for this body part")
+    if not all_exercises:
+        raise HTTPException(status_code=404, detail="No exercises found for selected body parts")
+    
+    # Remove duplicates based on exercise ID
+    unique_exercises = {ex.id: ex for ex in all_exercises}.values()
+    unique_exercises_list = list(unique_exercises)
     
     num_exercises = random.randint(5, 8)
-    selected_exercises = random.sample(exercises, min(num_exercises, len(exercises)))
+    selected_exercises = random.sample(unique_exercises_list, min(num_exercises, len(unique_exercises_list)))
     
     sets_reps_rest = get_sets_reps_rest(workout_data.intensity)
     
@@ -269,7 +282,7 @@ async def generate_workout(
     
     workout = WorkoutPlan(
         user_id=current_user.id,
-        body_part=workout_data.body_part,
+        body_parts=workout_data.body_parts,
         intensity=workout_data.intensity,
         duration=workout_data.duration,
         exercises=workout_exercises
@@ -279,12 +292,17 @@ async def generate_workout(
 
 @api_router.post("/workouts/swap-exercise")
 async def swap_exercise(
-    body_part: str,
+    body_parts: List[str],
     exercise_id: str,
     current_user: User = Depends(get_current_user)
 ):
-    exercises = await fetch_exercises_from_api(body_part)
-    available_exercises = [ex for ex in exercises if ex.id != exercise_id]
+    # Fetch exercises from all selected body parts
+    all_exercises = []
+    for body_part in body_parts:
+        exercises = await fetch_exercises_from_api(body_part)
+        all_exercises.extend(exercises)
+    
+    available_exercises = [ex for ex in all_exercises if ex.id != exercise_id]
     
     if not available_exercises:
         raise HTTPException(status_code=404, detail="No alternative exercises found")
