@@ -75,23 +75,62 @@ const AuthScreen = ({ onLogin }) => {
             </div>
 
             {!isLogin && (
-              <div>
-                <label className="block text-sm font-semibold text-zinc-400 mb-2 uppercase tracking-wider">
-                  Username
-                </label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-zinc-500" />
-                  <input
-                    data-testid="username-input"
-                    type="text"
-                    value={formData.username}
-                    onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                    required={!isLogin}
-                    className="w-full pl-12 pr-4 py-3 bg-zinc-900 border border-zinc-800 text-white focus:border-[#ccff00] focus:outline-none transition-colors duration-300"
-                    placeholder="username"
-                  />
+              <>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-zinc-400 mb-2 uppercase tracking-wider">
+                      First Name
+                    </label>
+                    <div className="relative">
+                      <User className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-zinc-500" />
+                      <input
+                        data-testid="first-name-input"
+                        type="text"
+                        value={formData.first_name}
+                        onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
+                        required={!isLogin}
+                        className="w-full pl-12 pr-4 py-3 bg-zinc-900 border border-zinc-800 text-white focus:border-[#ccff00] focus:outline-none transition-colors duration-300"
+                        placeholder="First"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-semibold text-zinc-400 mb-2 uppercase tracking-wider">
+                      Last Name
+                    </label>
+                    <div className="relative">
+                      <input
+                        data-testid="last-name-input"
+                        type="text"
+                        value={formData.last_name}
+                        onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
+                        required={!isLogin}
+                        className="w-full pl-4 pr-4 py-3 bg-zinc-900 border border-zinc-800 text-white focus:border-[#ccff00] focus:outline-none transition-colors duration-300"
+                        placeholder="Last"
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-zinc-400 mb-2 uppercase tracking-wider">
+                    Username
+                  </label>
+                  <div className="relative">
+                    <User className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-zinc-500" />
+                    <input
+                      data-testid="username-input"
+                      type="text"
+                      value={formData.username}
+                      onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                      required={!isLogin}
+                      className="w-full pl-12 pr-4 py-3 bg-zinc-900 border border-zinc-800 text-white focus:border-[#ccff00] focus:outline-none transition-colors duration-300"
+                      placeholder="username"
+                    />
+                  </div>
+                </div>
+              </>
             )}
 
             <div>
