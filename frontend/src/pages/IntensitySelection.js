@@ -6,7 +6,7 @@ import { ArrowRight, ArrowLeft, Zap, TrendingUp, Flame } from 'lucide-react';
 const IntensitySelection = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const bodyPart = location.state?.bodyPart;
+  const bodyParts = location.state?.bodyParts || [];
 
   const [intensity, setIntensity] = useState(null);
   const [duration, setDuration] = useState(45);
