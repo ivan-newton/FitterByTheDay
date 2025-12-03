@@ -139,13 +139,13 @@ const IntensitySelection = () => {
             <label className="block text-lg font-bold mb-4 uppercase tracking-wider">
               WORKOUT DURATION: <span className="text-[#ccff00] mono">{duration} MIN</span>
             </label>
-            <div className="flex gap-4">
-              {[30, 45, 60].map((min) => (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {[30, 45, 60, 120].map((min) => (
                 <button
                   key={min}
                   data-testid={`duration-${min}-btn`}
                   onClick={() => setDuration(min)}
-                  className={`flex-1 py-3 border-2 font-bold transition-all duration-300 ${
+                  className={`py-3 border-2 font-bold transition-all duration-300 ${
                     duration === min
                       ? 'bg-[#ccff00] border-[#ccff00] text-black'
                       : 'bg-transparent border-zinc-800 text-white hover:border-[#ccff00]'
