@@ -11,7 +11,7 @@ const WelcomeScreen = () => {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: 'url(https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/kjbweavq_homepage.jpeg)',
+          backgroundImage: 'url(/images/homepage.jpeg)',
           filter: 'grayscale(10%) brightness(0.85)'
         }}
       />

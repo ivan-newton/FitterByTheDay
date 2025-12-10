@@ -9,13 +9,13 @@ const BodyPartSelection = () => {
   const [selectedBodyParts, setSelectedBodyParts] = useState(location.state?.bodyParts || []);
 
   const muscleImages = {
-    'chest': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hivb96ca_chestworkoutselection.jpg.webp',
-    'back': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hnha8td1_backworkoutselection.jpg',
-    'shoulders': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/o7pfegso_shoulderworkoutselection.jpg',
-    'arms': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/d24bcxla_armworkoutselection.jpg',
-    'legs': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/lwl2v37y_legworkoutselection.png',
-    'core': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/shxvuxba_coreworkoutselection.jpg',
-    'cardio': 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/hwxsx4t1_cardioworkoutselection.jpg'
+    'chest': '/images/chestworkoutselection.jpg',
+    'back': '/images/backworkoutselection.jpg',
+    'shoulders': '/images/shoulderworkoutselection.jpg',
+    'arms': '/images/armworkoutselection.jpg',
+    'legs': '/images/legworkoutselection.jpg',
+    'core': '/images/coreworkoutselection.jpg',
+    'cardio': '/images/cardioworkoutselection.jpg'
   };
 
   const bodyParts = [

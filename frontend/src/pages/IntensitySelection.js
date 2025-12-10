@@ -26,7 +26,7 @@ const IntensitySelection = () => {
       rest: '60s Rest',
       description: 'Endurance & Stamina',
       color: '#0ea5e9',
-      bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/8ionxnw1_lightworkout.jpg'
+      bgImage: '/images/lightworkout.jpg'
     },
     {
       id: 'medium',
@@ -37,7 +37,7 @@ const IntensitySelection = () => {
       rest: '90s Rest',
       description: 'Muscle Building',
       color: '#ccff00',
-      bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/638zfrb5_moderateworkout.jpg'
+      bgImage: '/images/moderateworkout.jpg'
     },
     {
       id: 'high',
@@ -48,7 +48,7 @@ const IntensitySelection = () => {
       rest: '120s Rest',
       description: 'Strength & Power',
       color: '#ff0099',
-      bgImage: 'https://customer-assets.emergentagent.com/job_muscle-mentor-120/artifacts/u1swkz35_itenseworkout.jpg'
+      bgImage: '/images/intenseworkout.jpg'
     }
   ];
 
